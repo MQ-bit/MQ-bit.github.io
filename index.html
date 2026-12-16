@@ -94,6 +94,15 @@
   .badge dd { margin: 6px 0 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
   .badge dd span { color: var(--muted); font-weight: 400; font-size: 14px; text-align: right; }
 
+  .skills { padding-bottom: 80px; }
+  .skill-table { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 8px 32px; }
+  .skill-row { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
+  .skill-row:first-child { border-top: 0; }
+  .skill-row h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 17px; }
+  .skill-row h3 span { color: var(--accent); font-size: 12px; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; }
+  .skill-row .tags { margin: 0; }
+  .skill-row .tags li { font-size: 14px; color: var(--text); padding: 5px 14px; }
+
   .project {
     background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
     padding: 32px; margin-bottom: 28px;
@@ -124,7 +133,9 @@
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
   @media (max-width: 860px) {
-    .hero, .about, .project-body { grid-template-columns: 1fr; }
+    .hero, .about, .project-body, .skill-row { grid-template-columns: 1fr; }
+    .skill-row { gap: 12px; }
+    .skill-table { padding: 4px 22px; }
     .hero { padding-top: 44px; padding-bottom: 56px; gap: 32px; }
     .about { padding: 56px 0; gap: 32px; }
     .project { padding: 22px; }
@@ -142,6 +153,7 @@
     <a class="logo" href="#top">김문규<span>.</span></a>
     <nav>
       <a href="#about">소개</a>
+      <a href="#skills">기술 스택</a>
       <a href="#projects">프로젝트</a>
       <a href="https://github.com/MQ-bit">GitHub</a>
     </nav>
@@ -192,6 +204,32 @@
           <dd><a href="https://github.com/MQ-bit">github.com/MQ-bit</a></dd>
         </dl>
         <div class="badge-foot"><span>김문규</span><span>PORTFOLIO · 2026</span></div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2>TECH STACK</h2>
+      <div class="skill-table">
+        <div class="skill-row">
+          <h3><span>01</span>Engine</h3>
+          <ul class="tags"><li>Unity 6</li><li>Unreal Engine</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3><span>02</span>Language</h3>
+          <ul class="tags"><li>C#</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3><span>03</span>Unity</h3>
+          <ul class="tags"><li>URP</li><li>Input System</li><li>AI Navigation</li><li>ScriptableObject</li><li>DOTween</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3><span>04</span>성능 · 검증</h3>
+          <ul class="tags"><li>Unity Profiler</li><li>Object Pooling</li><li>EditMode 테스트</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3><span>05</span>협업</h3>
+          <ul class="tags"><li>Git</li><li>GitHub PR</li><li>GitHub Actions</li></ul>
+        </div>
       </div>
     </section>
 
