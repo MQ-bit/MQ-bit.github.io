@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김문규 | Unity 클라이언트 프로그래머</title>
+<meta name="description" content="김문규의 게임 클라이언트 포트폴리오. BONE BREAKER, Potion Junkie 두 팀 프로젝트에서 맡은 역할과 결과를 소개합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #0e1316;
+    --panel: #161d22;
+    --line: #26313a;
+    --text: #e9eef1;
+    --muted: #94a3ad;
+    --accent: #5fd4a0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font-weight: 700; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 24px; font-size: 15px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+
+  .hero { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: center; padding: 72px 0 80px; }
+  .eyebrow { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .12em; margin: 0 0 16px; }
+  h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.1; margin: 0 0 20px; letter-spacing: -.02em; }
+  h1 span { color: var(--accent); }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 30em; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #08120d; }
+  .caption { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+
+  .video {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #000; cursor: pointer;
+  }
+  .video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .video::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 68px; height: 68px;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6v12l10-6z' fill='%2308120d'/%3E%3C/svg%3E") center / 34px no-repeat;
+  }
+  .video.playing { cursor: default; }
+  .video.playing::after { display: none; }
+
+  section h2 { font-size: 15px; color: var(--accent); letter-spacing: .12em; margin: 0 0 24px; }
+  .project {
+    display: grid; grid-template-columns: 6fr 5fr; gap: 36px; align-items: start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: 32px; margin-bottom: 28px;
+  }
+  .project h3 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .role { margin: 0 0 18px; font-size: 15px; }
+  .role b { color: var(--accent); margin-right: 8px; }
+  .results { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--line); }
+  .results li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .results strong { color: var(--accent); }
+  .results small { display: block; color: var(--muted); font-size: 13px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 52px; padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+  @media (max-width: 860px) {
+    .hero, .project { grid-template-columns: 1fr; }
+    .hero { padding: 44px 0 56px; gap: 32px; }
+    .project { padding: 22px; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">김문규<span>.</span></a>
+    <nav>
+      <a href="#projects">프로젝트</a>
+      <a href="https://github.com/MQ-bit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">UNITY CLIENT PROGRAMMER</p>
+      <h1>김문규<span>.</span></h1>
+      <p class="lead">Unity와 C#으로 만든 팀 프로젝트 두 개에서 맡은 역할과 결과를 정리했습니다.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">프로젝트 보기</a>
+        <a class="btn" href="https://github.com/MQ-bit">GitHub</a>
+      </div>
+    </div>
+    <div>
+      <button class="video" data-yt="0JM-wJCdvfU" aria-label="BONE BREAKER 트레일러 재생">
+        <img src="https://i.ytimg.com/vi/0JM-wJCdvfU/maxresdefault.jpg" alt="BONE BREAKER 트레일러 썸네일">
+      </button>
+      <p class="caption">BONE BREAKER 트레일러</p>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2>PROJECTS</h2>
+
+    <article class="project">
+      <div>
+        <button class="video" data-yt="0JM-wJCdvfU" aria-label="BONE BREAKER 트레일러 재생">
+          <img src="https://i.ytimg.com/vi/0JM-wJCdvfU/maxresdefault.jpg" alt="BONE BREAKER 트레일러 썸네일" loading="lazy">
+        </button>
+      </div>
+      <div>
+        <h3>BONE BREAKER</h3>
+        <p class="meta">3D 쿼터뷰 동료 지휘형 전투 액션 · 4인 팀 · Windows</p>
+        <p class="role"><b>담당</b>플레이어 조작·이동, 확인 도구와 점검, 전투 HUD·캐릭터 책·레벨업 보상 화면</p>
+        <ul class="results">
+          <li>세 직업과 동료 AI가 <strong>같은 조작 값과 회피 규칙</strong>을 쓰는 구조</li>
+          <li>경사면에서 회피 착지 위치와 기본 공격·강공격 판정 보정</li>
+          <li>잔상 풀링으로 3초간 만들어지는 오브젝트 <strong>69개 → 10개</strong>
+            <small>프로젝트 종료 후 개인 작업, 에디터에서 한 번 측정</small></li>
+        </ul>
+        <ul class="tags">
+          <li>Unity 6</li><li>C#</li><li>URP</li><li>Input System</li><li>AI Navigation</li>
+        </ul>
+        <div class="buttons">
+          <a class="btn primary" href="https://app.notion.com/p/42d961aba70081dabc4eface02c48607">노션 상세</a>
+          <a class="btn" href="https://github.com/MQ-bit/3d-team-portfolio">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <button class="video" data-yt="qDd29POAofA" aria-label="Potion Junkie 시연 영상 재생">
+          <img src="https://i.ytimg.com/vi/qDd29POAofA/maxresdefault.jpg" alt="Potion Junkie 시연 영상 썸네일" loading="lazy">
+        </button>
+      </div>
+      <div>
+        <h3>Potion Junkie</h3>
+        <p class="meta">2D 탑뷰 로그라이크 · 4인 팀 · Windows</p>
+        <p class="role"><b>담당</b>포션 시스템, 사운드, 인게임 UI(도감·일시정지), 데이터 분리, Reaper 적</p>
+        <ul class="results">
+          <li>포션 조합 프레임 최대 시간 <strong>282ms → 130ms (-54%)</strong>
+            <small>프로젝트 종료 후 개인 작업, 10쌍 동시 조합, Development Build</small></li>
+          <li>장판 판정을 그림과 같은 타원으로 맞추고 벽 모양대로 잘라냄</li>
+          <li>단일 포션과 조합 포션을 <strong>한 인터페이스</strong>로 처리하는 효과 구조</li>
+        </ul>
+        <ul class="tags">
+          <li>Unity 6</li><li>C#</li><li>DOTween</li><li>Input System</li><li>UI Effect</li>
+        </ul>
+        <div class="buttons">
+          <a class="btn primary" href="https://app.notion.com/p/40d961aba7008050ac44eced675f5391">노션 상세</a>
+          <a class="btn" href="https://github.com/MQ-bit/2d-team-portfolio">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>김문규 · Unity 클라이언트 프로그래머</span>
+    <a href="https://github.com/MQ-bit">github.com/MQ-bit</a>
+  </div>
+</footer>
+
+<script>
+  // 썸네일만 먼저 보여 주고 누를 때 플레이어를 불러온다
+  document.querySelectorAll(".video").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (button.classList.contains("playing")) return;
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + button.dataset.yt + "?autoplay=1&rel=0";
+      frame.title = button.getAttribute("aria-label");
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      button.classList.add("playing");
+      button.replaceChildren(frame);
+    });
+  });
+</script>
+</body>
+</html>
