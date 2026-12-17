@@ -113,24 +113,47 @@
   .skill-row .tags { margin: 0; }
   .skill-row .tags li { font-size: 14px; color: var(--text); padding: 5px 14px; }
 
+  .projects-band { padding: 80px 0 48px; }
   .project {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
-    padding: 32px; margin-bottom: 28px;
+    display: grid; grid-template-columns: 11fr 9fr; margin-bottom: 32px; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
   }
-  .project-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .number { background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; border-radius: 999px; padding: 4px 12px; }
-  .project .tags { margin: 0; }
-  .project .tags li { background: var(--text); border-color: var(--text); color: var(--panel); font-weight: 600; }
-  .project h3 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.01em; }
-  .meta { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
-  .project-body { display: grid; grid-template-columns: 5fr 6fr; gap: 32px; align-items: start; }
-  .desc { margin: 0 0 14px; font-size: 16px; color: var(--muted); }
+  .shot { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; background: #0a0e11; padding: 22px 0 30px; }
+  .live {
+    align-self: flex-start; margin-left: 22px; display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); padding: 6px 12px; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+  }
+  .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .shot .video { border: 0; border-radius: 0; }
+  .shot-copy { padding: 0 28px; }
+  .shot-copy::before, .project h3::after { content: ""; display: block; width: 56px; height: 3px; background: var(--accent); }
+  .shot-copy::before { margin-bottom: 14px; }
+  .genre, .kicker, .label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+  .genre, .kicker { color: var(--accent); }
+  .genre { margin-bottom: 6px; }
+  .line { margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
+  .info { position: relative; padding: 36px 36px 30px; }
+  .ghost {
+    position: absolute; top: 18px; right: 28px; font-size: 120px; font-weight: 800; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px var(--line); pointer-events: none;
+  }
+  .kicker { position: relative; margin-bottom: 12px; }
+  .project h3 { position: relative; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+  .project h3::after { margin-top: 16px; }
+  .summary { margin: 20px 0 16px; padding: 12px 16px; border-left: 3px solid var(--accent); background: rgba(95, 212, 160, .08); color: var(--accent); font-weight: 700; }
+  .label { margin-top: 18px; font-size: 13px; letter-spacing: .02em; }
+  .project .tags { margin: 16px 0 0; }
+  .project .tags li { color: var(--accent); border-color: rgba(95, 212, 160, .4); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+  .facts dt { color: var(--muted); font-size: 12px; }
+  .facts dd { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
+  .desc { margin: 0; font-size: 15px; color: var(--muted); }
   .results { list-style: none; margin: 0; padding: 0; }
-  .results li { position: relative; padding: 7px 0 7px 18px; font-size: 16px; }
+  .results li { position: relative; padding: 7px 0 7px 18px; font-size: 15px; }
   .results li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .results strong { color: var(--accent); }
   .results small { display: block; color: var(--muted); font-size: 13px; }
-  .links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
   .links a { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; text-decoration: none; }
   .links a:hover { color: var(--accent); }
   .icon {
@@ -139,16 +162,19 @@
   }
   .icon svg { width: 16px; height: 16px; fill: currentColor; }
 
-  footer { background: var(--panel); border-top: 1px solid var(--line); margin-top: 52px; padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
+  footer { background: var(--panel); border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
   @media (max-width: 860px) {
-    .hero, .about, .project-body, .skill-row { grid-template-columns: 1fr; }
+    .hero, .about, .project, .skill-row { grid-template-columns: 1fr; }
+    .info { padding: 26px 22px 24px; }
+    .ghost { font-size: 80px; right: 18px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .projects-band { padding: 56px 0 32px; }
     .skill-row { gap: 12px; }
     .skill-table { padding: 4px 22px; }
     .hero { padding-top: 44px; padding-bottom: 56px; gap: 32px; }
     .about { padding: 56px 0; gap: 32px; }
-    .project { padding: 22px; }
     .clip-title { font-size: 16px; left: 14px; bottom: 14px; }
     .clip-play { font-size: 12px; padding: 5px 11px; }
   }
@@ -253,68 +279,90 @@
       </div>
     </section>
 
-    <section id="projects">
+  </div>
+
+  <div class="dark projects-band">
+    <section id="projects" class="wrap">
       <h2>PROJECTS</h2>
 
       <article class="project">
-        <div class="project-top">
-          <span class="number">PROJECT 01</span>
-          <ul class="tags"><li>Unity 6</li><li>C#</li><li>URP</li><li>Input System</li><li>AI Navigation</li></ul>
-        </div>
-        <h3>BONE BREAKER</h3>
-        <p class="meta">3D 팀 프로젝트 · 4인 팀 · Windows</p>
-        <div class="project-body">
+        <div class="shot">
+          <span class="live">GAMEPLAY</span>
           <button class="video" data-yt="0JM-wJCdvfU" aria-label="BONE BREAKER 트레일러 전체 영상 재생">
             <video src="media/bonebreaker-raid.mp4" poster="media/bonebreaker-raid.jpg" muted loop playsinline preload="none"></video>
             <span class="clip-play">전체 영상 ▶</span>
             <span class="clip-bar"><i></i></span>
           </button>
-          <div>
-            <p class="desc">세 직업 중 하나를 골라 던전에서 동료를 구출하고, 동료에게 스킬을 지시하며 함께 싸워 탈출하는 3D 쿼터뷰 전투 액션입니다. 플레이어 조작과 이동을 맡았고, 개발 중반부터 전투 HUD·캐릭터 책·레벨업 보상 화면도 함께 담당했습니다.</p>
-            <ul class="results">
-              <li>세 직업과 동료 AI가 <strong>같은 조작 값과 회피 규칙</strong>을 쓰는 구조</li>
-              <li>경사면에서 회피 착지 위치와 기본 공격·강공격 판정 보정</li>
-              <li>잔상 풀링으로 3초간 만들어지는 오브젝트 <strong>69개 → 10개</strong>
-                <small>프로젝트 종료 후 개인 작업, 에디터에서 한 번 측정</small></li>
-            </ul>
+          <div class="shot-copy">
+            <p class="genre">3D ACTION</p>
+            <p class="line">구출하고, 지시하고,<br>함께 탈출한다.</p>
           </div>
         </div>
-        <div class="links">
-          <a href="https://github.com/MQ-bit/3d-team-portfolio"><span class="icon"><svg aria-hidden="true"><use href="#github"/></svg></span>GitHub ↗</a>
-          <a href="https://fluffy-verse-6a3.notion.site/42d961aba70081dabc4eface02c48607"><span class="icon" aria-hidden="true">N</span>Notion 상세 ↗</a>
+        <div class="info">
+          <span class="ghost" aria-hidden="true">01</span>
+          <p class="kicker">3D TEAM PROJECT · 01 / 02</p>
+          <h3>BONE BREAKER</h3>
+          <p class="summary">동료에게 스킬을 지시하며 함께 싸우는 3D 쿼터뷰 액션</p>
+          <p class="desc">세 직업 중 하나를 골라 던전에서 동료를 구출하고 함께 탈출합니다. 플레이어 조작과 이동을 맡았고, 개발 중반부터 전투 HUD·캐릭터 책·레벨업 보상 화면도 담당했습니다.</p>
+          <p class="label">맡은 부분과 결과</p>
+          <ul class="results">
+            <li>세 직업과 동료 AI가 <strong>같은 조작 값과 회피 규칙</strong>을 쓰는 구조</li>
+            <li>경사면에서 회피 착지 위치와 기본 공격·강공격 판정 보정</li>
+            <li>잔상 풀링으로 3초간 만들어지는 오브젝트 <strong>69개 → 10개</strong>
+              <small>프로젝트 종료 후 개인 작업, 에디터에서 한 번 측정</small></li>
+          </ul>
+          <ul class="tags"><li>Unity 6</li><li>C#</li><li>URP</li><li>Input System</li><li>AI Navigation</li></ul>
+          <dl class="facts">
+            <div><dt>개발 형태</dt><dd>4인 팀 프로젝트</dd></div>
+            <div><dt>담당 역할</dt><dd>플레이어 조작·이동, 전투 HUD</dd></div>
+            <div><dt>플랫폼</dt><dd>Windows</dd></div>
+          </dl>
+          <div class="links">
+            <a href="https://github.com/MQ-bit/3d-team-portfolio"><span class="icon"><svg aria-hidden="true"><use href="#github"/></svg></span>GitHub ↗</a>
+            <a href="https://fluffy-verse-6a3.notion.site/42d961aba70081dabc4eface02c48607"><span class="icon" aria-hidden="true">N</span>Notion 상세 ↗</a>
+          </div>
         </div>
       </article>
 
       <article class="project">
-        <div class="project-top">
-          <span class="number">PROJECT 02</span>
-          <ul class="tags"><li>Unity 6</li><li>C#</li><li>DOTween</li><li>Input System</li><li>UI Effect</li></ul>
-        </div>
-        <h3>Potion Junkie</h3>
-        <p class="meta">2D 팀 프로젝트 · 4인 팀 · Windows</p>
-        <div class="project-body">
+        <div class="shot">
+          <span class="live">GAMEPLAY</span>
           <button class="video" data-yt="qDd29POAofA" aria-label="Potion Junkie 시연 영상 전체 재생">
             <video src="media/potionjunkie-hero.mp4" poster="media/potionjunkie-hero.jpg" muted loop playsinline preload="none"></video>
             <span class="clip-play">전체 영상 ▶</span>
             <span class="clip-bar"><i></i></span>
           </button>
-          <div>
-            <p class="desc">물약에 중독된 주인공이 던전을 내려가며 포션을 구하고, 마시고, 던지는 2D 탑뷰 로그라이크입니다. 포션 시스템을 중심으로 사운드, 인게임 UI, 데이터 분리, Reaper 적 구현을 맡았습니다.</p>
-            <ul class="results">
-              <li>포션 조합 프레임 최대 시간 <strong>282ms → 130ms (-54%)</strong>
-                <small>프로젝트 종료 후 개인 작업, 10쌍 동시 조합, Development Build</small></li>
-              <li>장판 판정을 그림과 같은 타원으로 맞추고 벽 모양대로 잘라냄</li>
-              <li>단일 포션과 조합 포션을 <strong>한 인터페이스</strong>로 처리하는 효과 구조</li>
-            </ul>
+          <div class="shot-copy">
+            <p class="genre">2D ROGUELIKE</p>
+            <p class="line">구하고, 마시고,<br>던진다.</p>
           </div>
         </div>
-        <div class="links">
-          <a href="https://github.com/MQ-bit/2d-team-portfolio"><span class="icon"><svg aria-hidden="true"><use href="#github"/></svg></span>GitHub ↗</a>
-          <a href="https://fluffy-verse-6a3.notion.site/40d961aba7008050ac44eced675f5391"><span class="icon" aria-hidden="true">N</span>Notion 상세 ↗</a>
+        <div class="info">
+          <span class="ghost" aria-hidden="true">02</span>
+          <p class="kicker">2D TEAM PROJECT · 02 / 02</p>
+          <h3>Potion Junkie</h3>
+          <p class="summary">두 포션을 합쳐 새 효과를 만드는 2D 탑뷰 로그라이크</p>
+          <p class="desc">물약에 중독된 주인공이 던전을 내려가는 게임입니다. 포션 시스템을 중심으로 사운드, 인게임 UI, 데이터 분리, Reaper 적 구현을 맡았습니다.</p>
+          <p class="label">맡은 부분과 결과</p>
+          <ul class="results">
+            <li>포션 조합 프레임 최대 시간 <strong>282ms → 130ms (-54%)</strong>
+              <small>프로젝트 종료 후 개인 작업, 10쌍 동시 조합, Development Build</small></li>
+            <li>장판 판정을 그림과 같은 타원으로 맞추고 벽 모양대로 잘라냄</li>
+            <li>단일 포션과 조합 포션을 <strong>한 인터페이스</strong>로 처리하는 효과 구조</li>
+          </ul>
+          <ul class="tags"><li>Unity 6</li><li>C#</li><li>DOTween</li><li>Input System</li><li>UI Effect</li></ul>
+          <dl class="facts">
+            <div><dt>개발 형태</dt><dd>4인 팀 프로젝트</dd></div>
+            <div><dt>담당 역할</dt><dd>포션 시스템, 사운드, 인게임 UI</dd></div>
+            <div><dt>플랫폼</dt><dd>Windows</dd></div>
+          </dl>
+          <div class="links">
+            <a href="https://github.com/MQ-bit/2d-team-portfolio"><span class="icon"><svg aria-hidden="true"><use href="#github"/></svg></span>GitHub ↗</a>
+            <a href="https://fluffy-verse-6a3.notion.site/40d961aba7008050ac44eced675f5391"><span class="icon" aria-hidden="true">N</span>Notion 상세 ↗</a>
+          </div>
         </div>
       </article>
     </section>
-
   </div>
 </main>
 
