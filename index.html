@@ -70,12 +70,22 @@
     border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
     background: #000; cursor: pointer;
   }
-  .video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-  .video::after {
-    content: ""; position: absolute; left: 50%; top: 50%; width: 68px; height: 68px;
-    transform: translate(-50%, -50%); border-radius: 50%;
-    background: rgba(14, 19, 22, .85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6v12l10-6z' fill='%23fff'/%3E%3C/svg%3E") center / 34px no-repeat;
+  .video video, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .video::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+  .video > span { position: absolute; z-index: 1; color: #fff; }
+  .clip-badge {
+    top: 14px; left: 14px; display: flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    background: rgba(0, 0, 0, .55); border-radius: 999px; padding: 5px 11px;
   }
+  .clip-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff5a5a; }
+  .clip-title { left: 18px; bottom: 18px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+  .clip-play { right: 14px; bottom: 16px; font-size: 13px; font-weight: 600; background: rgba(0, 0, 0, .55); border-radius: 999px; padding: 6px 13px; }
+  .video:hover .clip-play { background: var(--accent); color: var(--on-accent); }
+  .project .video::after { display: none; }
+  .project .clip-play { top: 12px; bottom: auto; right: 12px; }
+  .clip-bar { left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .2); }
+  .clip-bar i { display: block; width: 0; height: 100%; background: var(--accent); transition: width .25s linear; }
   .video.playing { cursor: default; }
   .video.playing::after { display: none; }
 
@@ -139,6 +149,8 @@
     .hero { padding-top: 44px; padding-bottom: 56px; gap: 32px; }
     .about { padding: 56px 0; gap: 32px; }
     .project { padding: 22px; }
+    .clip-title { font-size: 16px; left: 14px; bottom: 14px; }
+    .clip-play { font-size: 12px; padding: 5px 11px; }
   }
 </style>
 </head>
@@ -175,10 +187,14 @@
         </div>
       </div>
       <div>
-        <button class="video" data-yt="0JM-wJCdvfU" aria-label="BONE BREAKER 트레일러 재생">
-          <img src="https://i.ytimg.com/vi/0JM-wJCdvfU/maxresdefault.jpg" alt="BONE BREAKER 트레일러 썸네일">
+        <button class="video" data-yt="0JM-wJCdvfU" aria-label="BONE BREAKER 트레일러 전체 영상 재생">
+          <video src="media/bonebreaker-hero.mp4" poster="media/bonebreaker-hero.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="clip-badge">GAMEPLAY</span>
+          <span class="clip-title">BONE BREAKER</span>
+          <span class="clip-play">전체 영상 ▶</span>
+          <span class="clip-bar"><i></i></span>
         </button>
-        <p class="caption">BONE BREAKER 트레일러</p>
+        <p class="caption">트레일러 일부 · 누르면 전체 트레일러를 재생합니다</p>
       </div>
     </div>
   </div>
@@ -248,8 +264,10 @@
         <h3>BONE BREAKER</h3>
         <p class="meta">3D 팀 프로젝트 · 4인 팀 · Windows</p>
         <div class="project-body">
-          <button class="video" data-yt="0JM-wJCdvfU" aria-label="BONE BREAKER 트레일러 재생">
-            <img src="https://i.ytimg.com/vi/0JM-wJCdvfU/maxresdefault.jpg" alt="BONE BREAKER 트레일러 썸네일" loading="lazy">
+          <button class="video" data-yt="0JM-wJCdvfU" aria-label="BONE BREAKER 트레일러 전체 영상 재생">
+            <video src="media/bonebreaker-raid.mp4" poster="media/bonebreaker-raid.jpg" muted loop playsinline preload="none"></video>
+            <span class="clip-play">전체 영상 ▶</span>
+            <span class="clip-bar"><i></i></span>
           </button>
           <div>
             <p class="desc">세 직업 중 하나를 골라 던전에서 동료를 구출하고, 동료에게 스킬을 지시하며 함께 싸워 탈출하는 3D 쿼터뷰 전투 액션입니다. 플레이어 조작과 이동을 맡았고, 개발 중반부터 전투 HUD·캐릭터 책·레벨업 보상 화면도 함께 담당했습니다.</p>
@@ -275,8 +293,10 @@
         <h3>Potion Junkie</h3>
         <p class="meta">2D 팀 프로젝트 · 4인 팀 · Windows</p>
         <div class="project-body">
-          <button class="video" data-yt="qDd29POAofA" aria-label="Potion Junkie 시연 영상 재생">
-            <img src="https://i.ytimg.com/vi/qDd29POAofA/maxresdefault.jpg" alt="Potion Junkie 시연 영상 썸네일" loading="lazy">
+          <button class="video" data-yt="qDd29POAofA" aria-label="Potion Junkie 시연 영상 전체 재생">
+            <video src="media/potionjunkie-hero.mp4" poster="media/potionjunkie-hero.jpg" muted loop playsinline preload="none"></video>
+            <span class="clip-play">전체 영상 ▶</span>
+            <span class="clip-bar"><i></i></span>
           </button>
           <div>
             <p class="desc">물약에 중독된 주인공이 던전을 내려가며 포션을 구하고, 마시고, 던지는 2D 탑뷰 로그라이크입니다. 포션 시스템을 중심으로 사운드, 인게임 UI, 데이터 분리, Reaper 적 구현을 맡았습니다.</p>
@@ -306,10 +326,29 @@
 </footer>
 
 <script>
-  // 썸네일만 먼저 보여 주고 누를 때 플레이어를 불러온다
+  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 화면에 보이는 클립만 재생해 여러 영상이 한꺼번에 돌지 않게 한다
+  var inView = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) entry.target.play().catch(function () {});
+      else entry.target.pause();
+    });
+  }, { threshold: 0.3 });
+
+  // 클립은 미리보기이고, 누를 때 YouTube 전체 영상을 불러온다
   document.querySelectorAll(".video").forEach(function (button) {
+    var clip = button.querySelector("video");
+    var bar = button.querySelector(".clip-bar i");
+    if (!reduceMotion) inView.observe(clip);
+    clip.addEventListener("timeupdate", function () {
+      var pct = clip.currentTime / clip.duration * 100;
+      // 반복 재생으로 처음에 돌아갈 때는 막대가 거꾸로 미끄러지지 않게 한다
+      bar.style.transition = pct < parseFloat(bar.style.width || 0) ? "none" : "";
+      bar.style.width = pct + "%";
+    });
     button.addEventListener("click", function () {
       if (button.classList.contains("playing")) return;
+      inView.unobserve(clip);
       var frame = document.createElement("iframe");
       frame.src = "https://www.youtube-nocookie.com/embed/" + button.dataset.yt + "?autoplay=1&rel=0";
       frame.title = button.getAttribute("aria-label");
